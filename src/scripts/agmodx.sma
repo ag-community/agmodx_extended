@@ -200,6 +200,7 @@ new gCvarMp5LegacySpread;
 new gCvarMpHandgrenadeLegacyThrow;
 new gCvarSpawnType;
 new gCvarOldPhysics;
+new gCvarForceRespawnTime;
 
 new gCvarStartHealth;
 new gCvarStartArmor;
@@ -337,6 +338,7 @@ public plugin_precache() {
 	gCvarRpgFix = create_cvar("ag_rpg_fix", "0");
 	gCvarSpawnType = create_cvar("sv_ag_spawn_type", "1");
 	gCvarOldPhysics = create_cvar("sv_ag_oldphysics", "1");
+	gCvarForceRespawnTime = create_cvar("sv_ag_forcerespawn_time", "5");
 	gCvarBunnyHop = get_cvar_pointer("mp_bunnyhop");
 	gCvarFallDamage = get_cvar_pointer("mp_falldamage");
 	gCvarFlashLight = get_cvar_pointer("mp_flashlight");
@@ -362,6 +364,7 @@ public plugin_precache() {
 	hook_cvar_change(gCvarGaussFix, "CvarAgGaussFixHook");
 	hook_cvar_change(gCvarSpawnType, "CvarSpawnTypeHook");
 	hook_cvar_change(gCvarOldPhysics, "CvarOldPhysicsHook");
+	hook_cvar_change(gCvarForceRespawnTime, "CvarForceRespawnTimeHook");
 	hook_cvar_change(gCvarUseLegacySlowdown, "CvarUseLegacySlowdownHook");
 	hook_cvar_change(gCvarMp5LegacyMaxAmmo, "CvarMp5LegacyMaxAmmoHook");
 	hook_cvar_change(gCvarMp5LegacySpread, "CvarMp5LegacySpreadHook");
@@ -904,6 +907,10 @@ public CvarSpawnTypeHook(pcvar, const old_value[], const new_value[]) {
 
 public CvarOldPhysicsHook(pcvar, const old_value[], const new_value[]) {
 	set_pcvar_string(gCvarBunnyHop, new_value);
+}
+
+public CvarForceRespawnTimeHook(pcvar, const old_value[], const new_value[]) {
+	set_cvar_string("mp_forcerespawn_time", new_value);
 }
 
 public CvarUseLegacySlowdownHook(pcvar, const old_value[], const new_value[]) {
