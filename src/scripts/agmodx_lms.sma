@@ -189,7 +189,10 @@ public EndMatchLms() {
 			set_user_godmode(player, true);
 
 			set_hudmessage(gHudRed, gHudGreen, gHudBlue, -1.0, 0.2, 0, 3.0, 4.0, 0.2, 0.5); 
-			ShowSyncHudMsg(0, gHudShowMatch, "%l", "MATCH_WINNER", player);
+
+			new name[MAX_NAME_LENGTH];
+			get_user_name(player, name, charsmax(name));
+			ShowSyncHudMsg2(0, gHudShowMatch, "%l", "MATCH_WINNER", name);
 
 			set_task(5.0, "StartMatchLms", TASK_STARTMATCH);	
 		} 

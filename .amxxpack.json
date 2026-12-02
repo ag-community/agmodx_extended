@@ -4,13 +4,32 @@
     "version": "1.9.0-git5302",
     "dev": true
   },
+  "thirdparty": {
+    "dependencies": [
+      { "name": "bugfixed", "url": "https://github.com/tmp64/BugfixedHL-Rebased/releases/download/v1.13.2/BugfixedHL-1.13.2-server.zip", "strip": 2 }
+    ]
+  },
   "include": [
     "./.compiler/include",
-    "./assets/valve/addons/amxmodx/scripting/include"
+    "./assets/valve/addons/amxmodx/scripting/include",
+    "./.thirdparty/bugfixed/addons/amxmodx/scripting/include"
   ],
   "input": {
     "scripts": "./src/scripts",
-    "assets": "./assets/valve"
+    "assets": [
+      "./assets/valve",
+      {
+        "dir": "./.thirdparty/bugfixed",
+        "filter": [
+          "dlls/hl.dll",
+          "dlls/hl.so",
+          "addons/amxmodx/modules/bugfixedapi_amxx.dll",
+          "addons/amxmodx/modules/bugfixedapi_amxx_i386.so",
+          "addons/amxmodx/data/gamedata/common.games/custom/bhl-*",
+          "delta.lst"
+        ]
+      }
+    ]
   },
   "output": {
     "plugins": "./valve/addons/amxmodx/plugins",

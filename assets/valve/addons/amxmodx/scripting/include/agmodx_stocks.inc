@@ -4,6 +4,7 @@
 #define _agmodx_stocks_included
 
 #include <amxmodx>
+#include <bugfixedapi>
 #include <engine>
 #include <fakemeta>
 #include <hlstocks>
@@ -19,7 +20,7 @@ stock ResetMap() {
 	ClearField();
 	ClearCorpses();
 	RespawnItems();
-	ResetChargers();	
+	ResetChargers();
 }
 
 // this will clean entities like tripmines, satchels, etc...
@@ -36,7 +37,7 @@ stock ClearField() {
 	ent = 0;
 	while ((ent = find_ent_by_class(ent, "grenade")))
 		set_pev(ent, pev_dmg, 0);
-	
+
 	ent = 0;
 	while ((ent = find_ent_by_class(ent, "weaponbox"))) {
 		hl_remove_wbox(ent);
@@ -101,8 +102,8 @@ stock ag_get_team_numplayers(teamIndex, teamlistModels[][]) {
 	for (new i; i < numPlayers; i++) {
 		hl_get_user_model(players[i], model, charsmax(model));
 		strtolower(model);
-		if (equal(model, teamlistModels[teamIndex - 1])) 
-			numTeam++; 
+		if (equal(model, teamlistModels[teamIndex - 1]))
+			numTeam++;
 	}
 
 	return numTeam;
@@ -138,7 +139,7 @@ stock RemoveExtension(const input[], output[], length, const ext[]) {
 
 	new idx = strlen(input) - strlen(ext);
 	if (idx < 0) return 0;
-	
+
 	return replace(output[idx], length, ext, "");
 }
 
@@ -219,7 +220,7 @@ stock ag_find_player(const arg[], lastMatched = false) {
 
 	// find by name substring first
 	player = find_player_ex(flags, arg);
-	
+
 	if (player)
 		return player;
 
@@ -245,7 +246,7 @@ stock ag_find_player(const arg[], lastMatched = false) {
 	// try to find by userid
 	if (strlen(arg) >= 2 && arg[0] == '#' && arg[1])
 		player = find_player_ex(FindPlayer_MatchUserId, str_to_num(arg[1]));
-	
+
 	return player;
 }
 
@@ -261,6 +262,35 @@ stock RemoveColorCodes(input[], len) {
 		} else {
 			break;
 		}
+	}
+}
+
+stock ShowSyncHudMsg2(target, syncObj, const fmt[], any:...) {
+	new players[MAX_PLAYERS], numPlayers, buffer[512];
+
+	if (target) {
+		SetGlobalTransTarget(target);
+		vformat(buffer, charsmax(buffer), fmt, 4);
+
+        // strip color codes (^1, ^2, ...) for clients without color support
+		if (!bhl_get_color_support(target))
+			RemoveColorCodes(buffer, charsmax(buffer));
+
+		ShowSyncHudMsg(target, syncObj, "%s", buffer);
+		return;
+	}
+
+	SetGlobalTransTarget(LANG_SERVER);
+	get_players_ex(players, numPlayers, GetPlayers_ExcludeHLTV);
+
+	for (new i; i < numPlayers; i++) {
+		vformat(buffer, charsmax(buffer), fmt, 4);
+
+        // strip color codes (^1, ^2, ...) for clients without color support
+		if (!bhl_get_color_support(players[i]))
+			RemoveColorCodes(buffer, charsmax(buffer));
+
+		ShowSyncHudMsg(players[i], syncObj, "%s", buffer);
 	}
 }
 

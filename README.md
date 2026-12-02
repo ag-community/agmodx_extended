@@ -39,8 +39,9 @@ More info about the new commands and features can be found in the [Docs](https:/
 ## ☰ Requirements
 
 - Pre-anniversary edition of HLDS (Build 8684) or latest [ReHLDS](https://github.com/dreamstalker/rehlds/releases) installed. 25th Anniversary compatibility hasn't been tested.
-- [Metamod-P v1.21p38](https://github.com/jkivilin/metamod-p/releases) or newer (included and ready to use in the full package).
-- [AMX Mod X 1.10 Build 5190](https://www.amxmodx.org/downloads-new.php) or newer (included and ready to use in the full package).
+- [Metamod-P v1.21p38](https://github.com/jkivilin/metamod-p/releases) or newer (included in the full package).
+- [AMX Mod X 1.10 Build 5190](https://www.amxmodx.org/downloads-new.php) or newer (included in the full package).
+- [BugfixedHL-Rebased](https://github.com/tmp64/BugfixedHL-Rebased) server and the `bugfixedapi` AMXX module (included in the full package).
 
 ## ☰ How To Install
 

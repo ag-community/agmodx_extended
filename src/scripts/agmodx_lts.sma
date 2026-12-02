@@ -237,7 +237,7 @@ public EndMatchLts() {
 	
 	if (team) {
 		set_hudmessage(gHudRed, gHudGreen, gHudBlue, -1.0, 0.2, 0, 3.0, 4.0, 0.2, 0.5, -1); 
-		ShowSyncHudMsg(0, gHudShowMatch, "%l", "MATCH_WINNER_TEAM", gTeamsName[team - 1]);
+		ShowSyncHudMsg2(0, gHudShowMatch, "%l", "MATCH_WINNER_TEAM", gTeamsName[team - 1]);
 		SetGodModeAlives();
 		set_task(5.0, "StartMatchLts", TASK_STARTMATCH);
 	} 

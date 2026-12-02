@@ -3,6 +3,7 @@
     "editor.insertSpaces": true,
     "amxxpawn.compiler.includePaths": [
         "${workspaceRoot}/.compiler/include",
-        "${workspaceRoot}/assets/valve/addons/amxmodx/scripting/include"
+        "${workspaceRoot}/assets/valve/addons/amxmodx/scripting/include",
+        "${workspaceRoot}/.thirdparty/bugfixed/addons/amxmodx/scripting/include"
     ]
 }

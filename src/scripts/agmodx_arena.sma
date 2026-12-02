@@ -45,7 +45,7 @@ new gMatchWinnerName[32];
 new gFirstPlayer;
 new gSecondPlayer;
 
-new gStartMatchTime; 
+new gStartMatchTime;
 new gHudShowMatch;
 
 // ag hud color
@@ -64,7 +64,7 @@ public plugin_precache() {
 	new color[32];
 	get_pcvar_string(pHudColor, color, charsmax(color));
 	GetStrColor(color, gHudRed, gHudGreen, gHudBlue);
-	
+
 	// keep ag hud color updated
 	hook_cvar_change(pHudColor, "CvarHudColorHook");
 
@@ -143,7 +143,7 @@ public CmdNotReady(id) {
 		console_print(id, "%l", "NOTREADY_INVALIDATE");
 		return PLUGIN_HANDLED;
 	}
-	
+
 	// finally, set player to not ready mode state
 	gIsNotReady[id] = true;
 	console_print(id, "%l", "NOTREADY_ON");
@@ -178,7 +178,7 @@ HasVictimToSpec(id) {
 	return task_exists(TASK_SENDVICTIMTOSPEC + id);
 }
 
-public OnPlayerKilled_Post(victim, attacker) {		
+public OnPlayerKilled_Post(victim, attacker) {
 	// if it pass the checks, then we are sure the winner is the attacker
 	gMatchWinner = attacker;
 
@@ -282,7 +282,7 @@ public Arena_CountDown() {
 	PlaySound(0, gBeepSnd);
 
 	set_hudmessage(gHudRed, gHudGreen, gHudBlue, -1.0, HUD_MATCH_POS_Y, 0, 3.0, 10.0, 0.2, 0.5); 
-	ShowSyncHudMsg(0, gHudShowMatch, "%l", "MATCH_STARTARENA", gFirstPlayer, gSecondPlayer, gStartMatchTime);
+	ShowSyncHudMsg2(0, gHudShowMatch, "%l", "MATCH_STARTARENA", gFirstPlayer, gSecondPlayer, gStartMatchTime);
 
 	set_task(1.0, "Arena_CountDown", TASK_COUNTDOWN);
 
@@ -298,19 +298,18 @@ public Arena_EndMatch() {
 	set_task(3.0, "Arena_WaitingPlayers", TASK_WAITINGPLAYERS); // start new match after win match
 
 	if (!gMatchWinner) {
-		set_hudmessage(gHudRed, gHudGreen, gHudBlue, -1.0, HUD_MATCH_POS_Y, 0, 3.0, 4.0, 0.2, 0.2); 
+		set_hudmessage(gHudRed, gHudGreen, gHudBlue, -1.0, HUD_MATCH_POS_Y, 0, 3.0, 4.0, 0.2, 0.2);
 		ShowSyncHudMsg(0, gHudShowMatch, "%l", "MATCH_NOWINNER");
 		return;
 	}
-	
+
 	if (is_user_connected(gMatchWinner)) {
-		get_user_name(gMatchWinner, gMatchWinnerName, charsmax(gMatchWinnerName)); 
+		get_user_name(gMatchWinner, gMatchWinnerName, charsmax(gMatchWinnerName));
 		set_user_godmode(gMatchWinner, true); // give inmmunity to player after win
 	}
 
 	set_hudmessage(gHudRed, gHudGreen, gHudBlue, -1.0, HUD_MATCH_POS_Y, 0, 3.0, 4.0, 0.2, 0.2);
-	ShowSyncHudMsg(0, gHudShowMatch, "%l", "MATCH_WINNER", gMatchWinnerName);
-
+	ShowSyncHudMsg2(0, gHudShowMatch, "%l", "MATCH_WINNER", gMatchWinnerName);
 }
 
 /* This add new players to the queue and removes the disconnected players.
@@ -318,10 +317,10 @@ public Arena_EndMatch() {
 public Arena_UpdatePlayerList() {
 	new bool:isPlayerOnArray = false;
 	new idx = 0;
-	for (new id = 1; id <= MaxClients; id++) { 
+	for (new id = 1; id <= MaxClients; id++) {
 		idx = ArrayFindValue(gArenaQueue, id);
 		isPlayerOnArray = idx != ARRAY_NOMATCHES;
-	
+
 		// Remove disconnected or not ready players from count if any
 		if (!is_user_connected(id) || is_user_hltv(id) || gIsNotReady[id]) {
 			if (isPlayerOnArray) {
