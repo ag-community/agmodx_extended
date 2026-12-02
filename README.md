@@ -15,6 +15,7 @@ An improved Mini AG alternative developed as an AMX Mod X plugin from the ground
 ## ☰ Improvements and fixes to the original Mini AG.
 
 - HUD for messages and votes are now displayed with the AG Style. Colors can be customized too.
+- HTML MOTD support for BugfixedHL clients.
 - Color codes are now displayed and no longer get removed. Most players already use clients that support coloring.
 - Respawn time is now consistent with all FPS values (no more players spawning instantly by using high FPS).
 - Fixed chat anti-flood muting the player indefinitely when the game is paused.
