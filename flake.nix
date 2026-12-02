@@ -31,7 +31,7 @@
         fi
 
         case "$(head -c 2 "$binary")" in
-          '#!') ;;
+          '#!') rm -f "$binary" ;;
           *) mv -f "$binary" "$original" ;;
         esac
 
@@ -41,7 +41,7 @@
         fi
 
         cp "${amxxpcWrapper}" "$binary"
-        chmod +x "$binary"
+        chmod 755 "$binary"
       '';
     in
     {
