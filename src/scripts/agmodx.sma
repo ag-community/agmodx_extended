@@ -1869,14 +1869,12 @@ CreateVoteSystem() {
 	ag_vote_add("agstart", "OnVoteAgStart");
 	ag_vote_add("agmap", "OnVoteAgMap");
 	ag_vote_add("map", "OnVoteAgMap");
-	ag_vote_add("mp_bunnyhop", "OnVoteBunnyHop");
 	ag_vote_add("mp_falldamage", "OnVoteFallDamage");
 	ag_vote_add("mp_flashlight", "OnVoteFlashLight");
 	ag_vote_add("mp_footsteps", "OnVoteFootSteps");
 	ag_vote_add("mp_forcerespawn", "OnVoteForceRespawn");
 	ag_vote_add("mp_fraglimit", "OnVoteFragLimit");
 	ag_vote_add("mp_friendlyfire", "OnVoteFriendlyFire");
-	ag_vote_add("mp_selfgauss", "OnVoteSelfGauss");
 	ag_vote_add("mp_timelimit", "OnVoteTimeLimit");
 	ag_vote_add("mp_weaponstay", "OnVoteWeaponStay");
 	ag_vote_add("ag_gauss_fix", "OnVoteSelfGauss");
@@ -2030,29 +2028,6 @@ public OnVoteFriendlyFire(id, check, argc, arg1[], arg2[]) {
 	return true;
 }
 
-public OnVoteBunnyHop(id, check, argc, arg1[], arg2[]) {
-	if (argc != 2) {
-		console_print(id, "%l", "VOTE_INVALID");
-		return false;
-	}
-
-	if (!check) {
-		set_pcvar_string(gCvarBunnyHop, arg2);
-	} else {
-		if (!get_pcvar_num(gCvarAllowVoteSetting)) {
-			console_print(id, "%l", "VOTE_NOTALLOWED");
-			return false;
-		}
-
-		if (!is_str_num(arg2)) {
-			console_print(id, "%l", "INVALID_NUMBER");
-			return false;
-		}
-	}
-
-	return true;
-}
-
 public OnVoteFallDamage(id, check, argc, arg1[], arg2[]) {
 	if (argc != 2) {
 		console_print(id, "%l", "VOTE_INVALID");
@@ -2161,16 +2136,7 @@ public OnVoteSelfGauss(id, check, argc, arg1[], arg2[]) {
 	}
 
 	if (!check) {
-		new num = str_to_num(arg2);
-		// mp_selfgauss - 0: self gauss partially disabled, 1: self gauss enabled, 2: self gauss fully disabled
-		// ag_gauss_fix - 0: self gauss enabled, 1: self gauss partially disabled, 2: self gauss fully disabled
-		if (equal(arg1, "ag_gauss_fix")) {
-			if (num == 1)
-				num = 0;
-			else if (num == 0)
-				num = 1;
-		}
-		set_pcvar_num(gCvarSelfGauss, num);
+		set_pcvar_num(gCvarGaussFix, str_to_num(arg2));
 	} else {
 		if (!get_pcvar_num(gCvarAllowVoteSetting)) {
 			console_print(id, "%l", "VOTE_NOTALLOWED");
